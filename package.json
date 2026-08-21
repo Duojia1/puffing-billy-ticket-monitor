@@ -1,0 +1,13 @@
+{
+  "name": "puffing-billy-ticket-monitor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/check-puffing-billy.mjs",
+    "monitor": "node scripts/monitor-puffing-billy.mjs",
+    "dashboard": "node scripts/dashboard-server.mjs",
+    "open-dashboard": "zsh scripts/open-dashboard.zsh",
+    "stop-dashboard": "zsh scripts/stop-dashboard.zsh"
+  }
+}

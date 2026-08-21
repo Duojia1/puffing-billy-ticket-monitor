@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Puffing Billy 票务监测</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="masthead">
+        <div>
+          <p class="eyebrow">Puffing Billy Monitor</p>
+          <h1>票务监测面板</h1>
+        </div>
+        <div class="train-mark" aria-hidden="true">
+          <svg viewBox="0 0 96 64" role="img">
+            <path d="M16 45h58c6 0 10-4 10-10V24c0-6-4-10-10-10H29c-7 0-13 6-13 13v18Z" fill="#164e63"/>
+            <path d="M26 21h17v13H26zM50 21h20v13H50z" fill="#e0f2fe"/>
+            <path d="M18 45h64v6H18z" fill="#0f172a"/>
+            <circle cx="32" cy="52" r="7" fill="#334155"/>
+            <circle cx="68" cy="52" r="7" fill="#334155"/>
+            <path d="M8 54h80" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </section>
+
+      <section class="status-grid" aria-label="运行状态">
+        <article class="metric">
+          <span>当前状态</span>
+          <strong id="overallStatus">读取中</strong>
+        </article>
+        <article class="metric">
+          <span>最近检查</span>
+          <strong id="lastChecked">-</strong>
+        </article>
+        <article class="metric">
+          <span>检查频率</span>
+          <strong id="interval">-</strong>
+        </article>
+        <article class="metric">
+          <span>通知配置</span>
+          <strong id="emailStatus">-</strong>
+        </article>
+      </section>
+
+      <section class="toolbar" aria-label="操作">
+        <button id="refreshButton" type="button">
+          <span aria-hidden="true">↻</span>
+          刷新
+        </button>
+        <button id="checkButton" type="button">
+          <span aria-hidden="true">▶</span>
+          立即检查
+        </button>
+        <a class="booking-link" href="https://book.puffingbillyrailway.org.au/BookingProduct/AvailabilityBook/?" target="_blank" rel="noreferrer">打开订票页</a>
+      </section>
+
+      <section>
+        <div class="section-title">
+          <h2>目标日期</h2>
+          <span id="targetSummary">2 Adult</span>
+        </div>
+        <div id="dateCards" class="date-grid"></div>
+      </section>
+
+      <section class="two-col">
+        <article class="panel">
+          <div class="section-title">
+            <h2>最近运行</h2>
+            <span id="runCount">0 次</span>
+          </div>
+          <div id="history" class="history"></div>
+        </article>
+
+        <article class="panel">
+          <div class="section-title">
+            <h2>日志摘要</h2>
+            <span id="logState">-</span>
+          </div>
+          <pre id="logs"></pre>
+        </article>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

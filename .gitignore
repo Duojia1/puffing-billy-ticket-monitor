@@ -1,0 +1,16 @@
+.DS_Store
+node_modules/
+
+# Local secrets. Keep .env.example committed as the template.
+.env
+.env.*
+!.env.example
+
+# Runtime state, logs, browser binaries, and local process files.
+work/
+outputs/
+*.log
+*.pid
+
+# Local launchd files if copied into the project while debugging.
+*.plist

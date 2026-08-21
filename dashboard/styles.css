@@ -1,0 +1,313 @@
+:root {
+  color-scheme: light;
+  --bg: #f6f7f4;
+  --ink: #1c2422;
+  --muted: #64706c;
+  --line: #d9ded7;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-strong: #0f4f49;
+  --sold: #b42318;
+  --warn: #b45309;
+  --ok: #047857;
+  --shadow: 0 16px 38px rgba(24, 38, 34, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(180deg, #eef4f1 0%, var(--bg) 42%);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.shell {
+  width: min(1160px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 28px 0 40px;
+}
+
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px 0 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--accent-strong);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1,
+h2 {
+  margin: 0;
+  letter-spacing: 0;
+}
+
+h1 {
+  font-size: 34px;
+  line-height: 1.15;
+}
+
+h2 {
+  font-size: 18px;
+  line-height: 1.25;
+}
+
+.train-mark {
+  width: 106px;
+  min-width: 106px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  background: #ddece7;
+  border: 1px solid #c4d8d0;
+  border-radius: 8px;
+}
+
+.train-mark svg {
+  width: 86px;
+  height: 58px;
+}
+
+.status-grid,
+.date-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.metric,
+.date-card,
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.metric {
+  min-height: 92px;
+  padding: 16px;
+}
+
+.metric span,
+.section-title span,
+.date-meta,
+.history-meta {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.metric strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 22px;
+  line-height: 1.15;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0 22px;
+}
+
+button,
+.booking-link {
+  min-height: 40px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #a8bbb4;
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button:hover,
+.booking-link:hover {
+  border-color: var(--accent);
+}
+
+button:disabled {
+  color: #87908d;
+  cursor: wait;
+}
+
+#checkButton {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.section-title {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.date-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 0;
+}
+
+.date-card {
+  min-height: 156px;
+  padding: 18px;
+  border-top: 5px solid var(--sold);
+}
+
+.date-card.available {
+  border-top-color: var(--ok);
+}
+
+.date-card.possible {
+  border-top-color: var(--warn);
+}
+
+.date-top {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.date-main {
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.badge {
+  padding: 5px 9px;
+  border-radius: 999px;
+  color: #ffffff;
+  background: var(--sold);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.badge.available {
+  background: var(--ok);
+}
+
+.badge.possible {
+  background: var(--warn);
+}
+
+.date-details {
+  margin-top: 18px;
+  color: #34433e;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.panel {
+  min-height: 320px;
+  padding: 16px;
+}
+
+.history {
+  display: grid;
+  gap: 9px;
+}
+
+.history-row {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #edf0ec;
+}
+
+.history-row:last-child {
+  border-bottom: 0;
+}
+
+.history-result {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mini {
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: #f3d8d4;
+  color: #7a271a;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.mini.available {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+pre {
+  min-height: 244px;
+  max-height: 360px;
+  overflow: auto;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid #e4e9e4;
+  border-radius: 8px;
+  background: #17211e;
+  color: #d7ede5;
+  font-size: 12px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 860px) {
+  .status-grid,
+  .date-grid,
+  .two-col {
+    grid-template-columns: 1fr;
+  }
+
+  .masthead {
+    align-items: flex-start;
+  }
+
+  .train-mark {
+    width: 84px;
+    min-width: 84px;
+    height: 64px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  .history-row {
+    grid-template-columns: 1fr;
+  }
+}
